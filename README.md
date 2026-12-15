@@ -99,16 +99,6 @@ Estas condiciones no son funcionalidades aparte: se incluyen como criterios de a
 | C3 | Ser fácil de usar y con mensajes claros | P11 |
 | C4 | Validar la placa: formato colombiano de tres letras, dos números y una letra (ABC12D) y sin placas repetidas | P11 |
 
-### Decisiones del Product Owner
-
-La entrevista no especifica estos tres puntos. Se decidieron con el criterio de no agregar nada que el cliente no pidió:
-
-| # | Pregunta | Decisión | Razón |
-|---|---|---|---|
-| D1 | ¿Quién asigna el mecánico? | Laura, al abrir la orden | Ella registra las órdenes (P9) |
-| D2 | ¿Quién marca la moto como Entregada? | El mecánico asignado, como los demás estados | Los mecánicos son quienes cambian el estado de sus motos (P9) |
-| D3 | ¿Cómo sabe el sistema quién lo usa? | Al entrar se elige el rol (Laura, mecánico o Don Hernán); el mecánico indica su nombre | Don Hernán no pidió usuarios ni contraseñas; solo que cada uno haga lo suyo (P9) y que sea fácil (P11) |
-
 ## Product Backlog
 
 ### Épicas
@@ -154,23 +144,23 @@ Agrupa lo necesario para que cada persona haga solo lo que le corresponde: Laura
 
 **Resumen:** 6 épicas · 13 historias de usuario · 5 de prioridad alta · puntos por estimar en el Planning Poker (los estima el equipo de desarrollo).
 
-La prioridad sigue lo que Don Hernán dijo que necesita primero (P12): dejar el cuaderno registrando al cliente con su moto, abrir la orden y saber en qué estado va buscando por placa. Dentro de la misma prioridad, el orden lo dan las dependencias. Entre paréntesis va la equivalencia MoSCoW: Debe tener (M), Debería tener (S) y Podría tener (C).
+La prioridad sigue lo que Don Hernán dijo que necesita primero (P12): dejar el cuaderno registrando al cliente con su moto, abrir la orden y saber en qué estado va buscando por placa. Dentro de la misma prioridad, el orden lo dan las dependencias.
 
 | # | Código | Historia | Épica | Prioridad | Puntos | Depende de |
 |---|---|---|---|---|---|---|
-| 1 | HU-REG-01 | Registrar cliente | E01 | Alta (M) | — | — |
-| 2 | HU-REG-02 | Registrar moto con placa válida | E01 | Alta (M) | — | HU-REG-01 |
-| 3 | HU-ORD-01 | Abrir orden de servicio | E02 | Alta (M) | — | HU-REG-02 |
-| 4 | HU-ORD-02 | Cambiar el estado de la moto | E02 | Alta (M) | — | HU-ORD-01 |
-| 5 | HU-CON-01 | Consultar estado por placa | E03 | Alta (M) | — | HU-ORD-01, HU-ORD-02 |
-| 6 | HU-ORD-03 | Asignar mecánico a la orden | E02 | Media (S) | — | HU-ORD-01 |
-| 7 | HU-ACC-01 | Elegir rol al entrar | E06 | Media (S) | — | — |
-| 8 | HU-ACC-02 | Cada mecánico cambia solo sus motos | E06 | Media (S) | — | HU-ACC-01, HU-ORD-02, HU-ORD-03 |
-| 9 | HU-COB-01 | Registrar repuestos y mano de obra con total | E04 | Media (S) | — | HU-ORD-01 |
-| 10 | HU-REP-01 | Reporte del día | E05 | Media (S) | — | HU-ORD-02, HU-COB-01 |
-| 11 | HU-CON-02 | Historial por placa | E03 | Media (S) | — | HU-ORD-01, HU-COB-01 |
-| 12 | HU-ACC-03 | La plata y los reportes solo los ve Don Hernán | E06 | Media (S) | — | HU-ACC-01, HU-COB-01, HU-REP-01 |
-| 13 | HU-REP-02 | Motos demoradas más de tres días | E05 | Baja (C) | — | HU-ORD-01, HU-ORD-02 |
+| 1 | HU-REG-01 | Registrar cliente | E01 | Alta | — | — |
+| 2 | HU-REG-02 | Registrar moto con placa válida | E01 | Alta | — | HU-REG-01 |
+| 3 | HU-ORD-01 | Abrir orden de servicio | E02 | Alta | — | HU-REG-02 |
+| 4 | HU-ORD-02 | Cambiar el estado de la moto | E02 | Alta | — | HU-ORD-01 |
+| 5 | HU-CON-01 | Consultar estado por placa | E03 | Alta | — | HU-ORD-01, HU-ORD-02 |
+| 6 | HU-ORD-03 | Asignar mecánico a la orden | E02 | Media | — | HU-ORD-01 |
+| 7 | HU-ACC-01 | Elegir rol al entrar | E06 | Media | — | — |
+| 8 | HU-ACC-02 | Cada mecánico cambia solo sus motos | E06 | Media | — | HU-ACC-01, HU-ORD-02, HU-ORD-03 |
+| 9 | HU-COB-01 | Registrar repuestos y mano de obra con total | E04 | Media | — | HU-ORD-01 |
+| 10 | HU-REP-01 | Reporte del día | E05 | Media | — | HU-ORD-02, HU-COB-01 |
+| 11 | HU-CON-02 | Historial por placa | E03 | Media | — | HU-ORD-01, HU-COB-01 |
+| 12 | HU-ACC-03 | La plata y los reportes solo los ve Don Hernán | E06 | Media | — | HU-ACC-01, HU-COB-01, HU-REP-01 |
+| 13 | HU-REP-02 | Motos demoradas más de tres días | E05 | Baja | — | HU-ORD-01, HU-ORD-02 |
 
 Las etiquetas **[C1] a [C4]** marcan los criterios que cubren las condiciones de Don Hernán: [C1] sin internet, [C2] no perder la información, [C3] mensajes claros y [C4] validar la placa.
 
@@ -236,7 +226,7 @@ Criterios de aceptación:
 ##### 6. HU-ORD-03 · Asignar mecánico a la orden
 **Como** Laura, **quiero** asignar cada moto a uno de los tres mecánicos al abrir la orden, **para** que se sepa con certeza quién la tiene.
 
-*Fuente: P4, P9 · Decisión D1 · Prioridad: Media · Depende de: HU-ORD-01*
+*Fuente: P4, P9 · Prioridad: Media · Depende de: HU-ORD-01*
 
 Criterios de aceptación:
 - **Dada** una orden nueva, **cuando** Laura elige un mecánico de la lista de los tres del taller, **entonces** la orden queda asignada a ese mecánico.
@@ -317,7 +307,7 @@ Criterios de aceptación:
 ##### 7. HU-ACC-01 · Elegir rol al entrar
 **Como** trabajador del taller, **quiero** elegir mi rol al abrir el programa, **para** ver solo las opciones que me corresponden.
 
-*Fuente: P9, P11 · Decisión D3 · Prioridad: Media · Depende de: —*
+*Fuente: P9, P11 · Prioridad: Media · Depende de: —*
 
 Criterios de aceptación:
 - **Dado** que se abre el programa, **cuando** aparece el menú inicial, **entonces** se puede elegir entre Laura (mostrador), Mecánico y Don Hernán.
@@ -328,7 +318,7 @@ Criterios de aceptación:
 ##### 8. HU-ACC-02 · Cada mecánico cambia solo sus motos
 **Como** Don Hernán, **quiero** que cada mecánico solo pueda cambiar el estado de las motos que tiene asignadas, **para** evitar cambios por error en motos de otros.
 
-*Fuente: P9 · Decisión D2 · Prioridad: Media · Depende de: HU-ACC-01, HU-ORD-02, HU-ORD-03*
+*Fuente: P9 · Prioridad: Media · Depende de: HU-ACC-01, HU-ORD-02, HU-ORD-03*
 
 Criterios de aceptación:
 - **Dado** un mecánico que entra al sistema, **cuando** ve sus motos, **entonces** solo aparecen las órdenes asignadas a él.
