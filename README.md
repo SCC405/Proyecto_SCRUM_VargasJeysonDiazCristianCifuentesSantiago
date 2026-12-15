@@ -398,3 +398,15 @@ Una historia está terminada cuando:
 | **HU-CON-01** | **Consultar estado por placa** | | |
 | HU-CON-01.01 | Buscar por placa y mostrar estado, fecha de ingreso y lo que le pasa; mensajes de placa no registrada o moto fuera del taller | Jeyson Vargas | Por hacer |
 | HU-CON-01.02 | Probar los criterios de aceptación de HU-CON-01 y registrar el resultado | Santiago Cifuentes | Por hacer |
+### Reuniones y Daily Stand ups
+#### Reunión 1 — Socialización del proyecto, roles y asignación de tareas
+- **Fecha:** [14 de diciembre de 2026 / completar hora]
+- **Participantes:** Santiago Cifuentes (Product Owner), Cristian Daniel Díaz (Scrum Master), Jeyson Vargas (Equipo de desarrollo)
+- **Resumen de lo tratado:**
+  - Socialización del proyecto **MotoRápido** y del contexto del taller de Don Hernán (reemplazo del cuaderno, funcionalidades identificadas y alcance del Sprint 1).
+  - Definición y confirmación de roles SCRUM dentro del equipo.
+  - Revisión y asignación de las tareas iniciales del Sprint Backlog para avanzar en el desarrollo y las pruebas.
+- **Evidencia:**
+![Inicio reunión 1](evidence_Scrum/reunion_1/Inicio.jpeg)
+![Desarrollo reunión 1](evidence_Scrum/reunion_1/Desarrollo.jpeg)
+![Final reunión 1](evidence_Scrum/reunion_1/Final.jpeg)
