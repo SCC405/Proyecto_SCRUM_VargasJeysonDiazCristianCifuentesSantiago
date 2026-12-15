@@ -400,10 +400,10 @@ Una historia está terminada cuando:
 | HU-CON-01.02 | Probar los criterios de aceptación de HU-CON-01 y registrar el resultado | Santiago Cifuentes | Por hacer |
 ### Reuniones y Daily Stand ups
 #### Reunión 1 — Socialización del proyecto, roles y asignación de tareas
-- **Fecha:** [14 de diciembre de 2026 / completar hora]
+- **Fecha:** [14 de diciembre de 2026]
 - **Participantes:** Santiago Cifuentes (Product Owner), Cristian Daniel Díaz (Scrum Master), Jeyson Vargas (Equipo de desarrollo)
 - **Resumen de lo tratado:**
-  - Socialización del proyecto **MotoRápido** y del contexto del taller de Don Hernán (reemplazo del cuaderno, funcionalidades identificadas y alcance del Sprint 1).
+  - Socialización del proyecto **MotoRápido** y del contexto del taller de Don Hernán.
   - Definición y confirmación de roles SCRUM dentro del equipo.
   - Revisión y asignación de las tareas iniciales del Sprint Backlog para avanzar en el desarrollo y las pruebas.
 - **Evidencia:**
