@@ -410,3 +410,11 @@ Una historia está terminada cuando:
 ![Inicio reunión 1](evidence_Scrum/reunion_1/Inicio.jpeg)
 ![Desarrollo reunión 1](evidence_Scrum/reunion_1/Desarrollo.jpeg)
 ![Final reunión 1](evidence_Scrum/reunion_1/Final.jpeg)
+### Evidencias del tablero Kanban (Sprint 1)
+
+- **Inicio del Sprint 1:**
+  ![Kanban inicio Sprint 1](evidence_Scrum/Kanban/VIEW%201.jpeg)
+- **Mitad del Sprint 1:**
+  ![Kanban mitad Sprint 1](Pendiente)
+- **Final del Sprint 1:**
+  ![Kanban final Sprint 1](Pendiente)
