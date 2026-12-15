@@ -142,25 +142,25 @@ Agrupa lo necesario para que cada persona haga solo lo que le corresponde: Laura
 
 ### Historias de usuario priorizadas
 
-**Resumen:** 6 épicas · 13 historias de usuario · 5 de prioridad alta · puntos por estimar en el Planning Poker (los estima el equipo de desarrollo).
+**Resumen:** 6 épicas · 13 historias de usuario · 5 de prioridad alta · 34 puntos estimados por el equipo.
 
 La prioridad sigue lo que Don Hernán dijo que necesita primero (P12): dejar el cuaderno registrando al cliente con su moto, abrir la orden y saber en qué estado va buscando por placa. Dentro de la misma prioridad, el orden lo dan las dependencias.
 
 | # | Código | Historia | Épica | Prioridad | Puntos | Depende de |
 |---|---|---|---|---|---|---|
-| 1 | HU-REG-01 | Registrar cliente | E01 | Alta | — | — |
-| 2 | HU-REG-02 | Registrar moto con placa válida | E01 | Alta | — | HU-REG-01 |
-| 3 | HU-ORD-01 | Abrir orden de servicio | E02 | Alta | — | HU-REG-02 |
-| 4 | HU-ORD-02 | Cambiar el estado de la moto | E02 | Alta | — | HU-ORD-01 |
-| 5 | HU-CON-01 | Consultar estado por placa | E03 | Alta | — | HU-ORD-01, HU-ORD-02 |
-| 6 | HU-ORD-03 | Asignar mecánico a la orden | E02 | Media | — | HU-ORD-01 |
-| 7 | HU-ACC-01 | Elegir rol al entrar | E06 | Media | — | — |
-| 8 | HU-ACC-02 | Cada mecánico cambia solo sus motos | E06 | Media | — | HU-ACC-01, HU-ORD-02, HU-ORD-03 |
-| 9 | HU-COB-01 | Registrar repuestos y mano de obra con total | E04 | Media | — | HU-ORD-01 |
-| 10 | HU-REP-01 | Reporte del día | E05 | Media | — | HU-ORD-02, HU-COB-01 |
-| 11 | HU-CON-02 | Historial por placa | E03 | Media | — | HU-ORD-01, HU-COB-01 |
-| 12 | HU-ACC-03 | La plata y los reportes solo los ve Don Hernán | E06 | Media | — | HU-ACC-01, HU-COB-01, HU-REP-01 |
-| 13 | HU-REP-02 | Motos demoradas más de tres días | E05 | Baja | — | HU-ORD-01, HU-ORD-02 |
+| 1 | HU-REG-01 | Registrar cliente | E01 | Alta | 5 | — |
+| 2 | HU-REG-02 | Registrar moto con placa válida | E01 | Alta | 3 | HU-REG-01 |
+| 3 | HU-ORD-01 | Abrir orden de servicio | E02 | Alta | 3 | HU-REG-02 |
+| 4 | HU-ORD-02 | Cambiar el estado de la moto | E02 | Alta | 2 | HU-ORD-01 |
+| 5 | HU-CON-01 | Consultar estado por placa | E03 | Alta | 2 | HU-ORD-01, HU-ORD-02 |
+| 6 | HU-ORD-03 | Asignar mecánico a la orden | E02 | Media | 2 | HU-ORD-01 |
+| 7 | HU-ACC-01 | Elegir rol al entrar | E06 | Media | 3 | — |
+| 8 | HU-ACC-02 | Cada mecánico cambia solo sus motos | E06 | Media | 2 | HU-ACC-01, HU-ORD-02, HU-ORD-03 |
+| 9 | HU-COB-01 | Registrar repuestos y mano de obra con total | E04 | Media | 3 | HU-ORD-01 |
+| 10 | HU-REP-01 | Reporte del día | E05 | Media | 3 | HU-ORD-02, HU-COB-01 |
+| 11 | HU-CON-02 | Historial por placa | E03 | Media | 2 | HU-ORD-01, HU-COB-01 |
+| 12 | HU-ACC-03 | La plata y los reportes solo los ve Don Hernán | E06 | Media | 2 | HU-ACC-01, HU-COB-01, HU-REP-01 |
+| 13 | HU-REP-02 | Motos demoradas más de tres días | E05 | Baja | 2 | HU-ORD-01, HU-ORD-02 |
 
 Las etiquetas **[C1] a [C4]** marcan los criterios que cubren las condiciones de Don Hernán: [C1] sin internet, [C2] no perder la información, [C3] mensajes claros y [C4] validar la placa.
 
@@ -171,7 +171,7 @@ Las etiquetas **[C1] a [C4]** marcan los criterios que cubren las condiciones de
 ##### 1. HU-REG-01 · Registrar cliente
 **Como** Laura, **quiero** registrar al cliente con su nombre, cédula y celular, **para** tener sus datos guardados y no depender de las hojas del cuaderno.
 
-*Fuente: P1, P2, P9 · Prioridad: Alta · Depende de: —*
+*Fuente: P1, P2, P9 · Prioridad: Alta · Puntos: 5 · Depende de: —*
 
 Criterios de aceptación:
 - **Dado** que Laura ingresa nombre, cédula y celular, **cuando** confirma el registro, **entonces** el cliente queda guardado y se muestra un mensaje de confirmación con su nombre. [C3]
@@ -183,7 +183,7 @@ Criterios de aceptación:
 ##### 2. HU-REG-02 · Registrar moto con placa válida
 **Como** Laura, **quiero** registrar la moto con su placa, marca, modelo y el kilometraje con el que llega, asociada a su cliente, **para** tener identificada cada moto que entra al taller.
 
-*Fuente: P1, P2, P9, P11 · Prioridad: Alta · Depende de: HU-REG-01*
+*Fuente: P1, P2, P9, P11 · Prioridad: Alta · Puntos: 3 · Depende de: HU-REG-01*
 
 Criterios de aceptación:
 - **Dado** un cliente registrado, **cuando** Laura ingresa placa, marca, modelo y kilometraje, **entonces** la moto queda guardada y asociada a ese cliente.
@@ -200,7 +200,7 @@ Criterios de aceptación:
 ##### 3. HU-ORD-01 · Abrir orden de servicio
 **Como** Laura, **quiero** abrir una orden de servicio para una moto registrada, anotando lo que le pasa, **para** que el trabajo quede registrado desde que la moto llega.
 
-*Fuente: P1, P3, P9, P12 · Prioridad: Alta · Depende de: HU-REG-02*
+*Fuente: P1, P3, P9, P12 · Prioridad: Alta · Puntos: 3 · Depende de: HU-REG-02*
 
 Criterios de aceptación:
 - **Dada** una placa registrada, **cuando** Laura abre una orden y escribe lo que le pasa a la moto, **entonces** la orden se crea con un número, la fecha de ingreso y el estado Recibida.
@@ -212,7 +212,7 @@ Criterios de aceptación:
 ##### 4. HU-ORD-02 · Cambiar el estado de la moto
 **Como** mecánico, **quiero** pasar la moto al siguiente estado (Diagnóstico, Reparación, Lista y Entregada), **para** que en el taller se sepa en qué va cada moto.
 
-*Fuente: P3, P9 · Prioridad: Alta · Depende de: HU-ORD-01*
+*Fuente: P3, P9 · Prioridad: Alta · Puntos: 2 · Depende de: HU-ORD-01*
 
 Criterios de aceptación:
 - **Dada** una orden en un estado, **cuando** el mecánico la avanza, **entonces** pasa al siguiente estado en este orden: Recibida → Diagnóstico → Reparación → Lista → Entregada.
@@ -226,7 +226,7 @@ Criterios de aceptación:
 ##### 6. HU-ORD-03 · Asignar mecánico a la orden
 **Como** Laura, **quiero** asignar cada moto a uno de los tres mecánicos al abrir la orden, **para** que se sepa con certeza quién la tiene.
 
-*Fuente: P4, P9 · Prioridad: Media · Depende de: HU-ORD-01*
+*Fuente: P4, P9 · Prioridad: Media · Puntos: 2 · Depende de: HU-ORD-01*
 
 Criterios de aceptación:
 - **Dada** una orden nueva, **cuando** Laura elige un mecánico de la lista de los tres del taller, **entonces** la orden queda asignada a ese mecánico.
@@ -241,7 +241,7 @@ Criterios de aceptación:
 ##### 5. HU-CON-01 · Consultar estado por placa
 **Como** Laura, **quiero** buscar una moto por su placa y ver en qué estado está, **para** responderle al cliente de inmediato cuando pregunta «¿ya está mi moto?».
 
-*Fuente: P6, P12 · Prioridad: Alta · Depende de: HU-ORD-01, HU-ORD-02*
+*Fuente: P6, P12 · Prioridad: Alta · Puntos: 2 · Depende de: HU-ORD-01, HU-ORD-02*
 
 Criterios de aceptación:
 - **Dada** una placa con una orden en curso, **cuando** Laura la busca, **entonces** el sistema muestra el estado actual, la fecha de ingreso y lo que le pasaba a la moto.
@@ -253,7 +253,7 @@ Criterios de aceptación:
 ##### 11. HU-CON-02 · Historial por placa
 **Como** Don Hernán, **quiero** ver todas las veces que ha venido una moto y qué se le hizo, **para** saber, por ejemplo, cuándo fue su último cambio de aceite.
 
-*Fuente: P7 · Prioridad: Media · Depende de: HU-ORD-01, HU-COB-01*
+*Fuente: P7 · Prioridad: Media · Puntos: 2 · Depende de: HU-ORD-01, HU-COB-01*
 
 Criterios de aceptación:
 - **Dada** una placa con varias órdenes, **cuando** Don Hernán consulta su historial, **entonces** se listan todas, de la más reciente a la más antigua, con la fecha, lo que le pasaba, el mecánico, el estado, los repuestos usados y el total.
@@ -267,7 +267,7 @@ Criterios de aceptación:
 ##### 9. HU-COB-01 · Registrar repuestos y mano de obra con total
 **Como** Don Hernán, **quiero** agregar a la orden los repuestos usados, con su cantidad y precio, y el valor de la mano de obra, **para** que el sistema calcule el total a cobrar sin hacer sumas a mano.
 
-*Fuente: P5, P9 · Prioridad: Media · Depende de: HU-ORD-01*
+*Fuente: P5, P9 · Prioridad: Media · Puntos: 3 · Depende de: HU-ORD-01*
 
 Criterios de aceptación:
 - **Dada** una orden, **cuando** Don Hernán agrega un repuesto con nombre, cantidad y precio unitario, **entonces** el repuesto queda en la orden con su subtotal (cantidad × precio).
@@ -283,7 +283,7 @@ Criterios de aceptación:
 ##### 10. HU-REP-01 · Reporte del día
 **Como** Don Hernán, **quiero** ver al final del día cuántas motos entraron, cuántas se entregaron y cuánto se facturó, **para** saber cómo le fue al taller ese día.
 
-*Fuente: P8, P9 · Prioridad: Media · Depende de: HU-ORD-02, HU-COB-01*
+*Fuente: P8, P9 · Prioridad: Media · Puntos: 3 · Depende de: HU-ORD-02, HU-COB-01*
 
 Criterios de aceptación:
 - **Dado** el día actual, **cuando** Don Hernán pide el reporte, **entonces** se muestra la cantidad de órdenes con fecha de ingreso de ese día y la cantidad de órdenes entregadas ese día.
@@ -293,7 +293,7 @@ Criterios de aceptación:
 ##### 13. HU-REP-02 · Motos demoradas más de tres días
 **Como** Don Hernán, **quiero** ver qué motos llevan más de tres días en el taller sin estar listas, **para** saber qué trabajos se están demorando.
 
-*Fuente: P8 · Prioridad: Baja · Depende de: HU-ORD-01, HU-ORD-02*
+*Fuente: P8 · Prioridad: Baja · Puntos: 2 · Depende de: HU-ORD-01, HU-ORD-02*
 
 Criterios de aceptación:
 - **Dadas** órdenes en estado Recibida, Diagnóstico o Reparación con más de tres días desde su fecha de ingreso, **cuando** Don Hernán consulta las motos demoradas, **entonces** se listan con placa, días en el taller, estado y mecánico.
@@ -307,7 +307,7 @@ Criterios de aceptación:
 ##### 7. HU-ACC-01 · Elegir rol al entrar
 **Como** trabajador del taller, **quiero** elegir mi rol al abrir el programa, **para** ver solo las opciones que me corresponden.
 
-*Fuente: P9, P11 · Prioridad: Media · Depende de: —*
+*Fuente: P9, P11 · Prioridad: Media · Puntos: 3 · Depende de: —*
 
 Criterios de aceptación:
 - **Dado** que se abre el programa, **cuando** aparece el menú inicial, **entonces** se puede elegir entre Laura (mostrador), Mecánico y Don Hernán.
@@ -318,7 +318,7 @@ Criterios de aceptación:
 ##### 8. HU-ACC-02 · Cada mecánico cambia solo sus motos
 **Como** Don Hernán, **quiero** que cada mecánico solo pueda cambiar el estado de las motos que tiene asignadas, **para** evitar cambios por error en motos de otros.
 
-*Fuente: P9 · Prioridad: Media · Depende de: HU-ACC-01, HU-ORD-02, HU-ORD-03*
+*Fuente: P9 · Prioridad: Media · Puntos: 2 · Depende de: HU-ACC-01, HU-ORD-02, HU-ORD-03*
 
 Criterios de aceptación:
 - **Dado** un mecánico que entra al sistema, **cuando** ve sus motos, **entonces** solo aparecen las órdenes asignadas a él.
@@ -328,7 +328,7 @@ Criterios de aceptación:
 ##### 12. HU-ACC-03 · La plata y los reportes solo los ve Don Hernán
 **Como** Don Hernán, **quiero** que la información del dinero y los reportes solo los pueda ver yo, **para** proteger la información de la plata del taller.
 
-*Fuente: P9 · Prioridad: Media · Depende de: HU-ACC-01, HU-COB-01, HU-REP-01*
+*Fuente: P9 · Prioridad: Media · Puntos: 2 · Depende de: HU-ACC-01, HU-COB-01, HU-REP-01*
 
 Criterios de aceptación:
 - **Dado** el rol de Laura o de un mecánico, **cuando** se muestra el menú, **entonces** no aparecen las opciones de repuestos y mano de obra, historial ni reportes.
@@ -342,7 +342,7 @@ Criterios de aceptación:
 Una historia puede entrar a un sprint cuando:
 - Está escrita en el formato «Como… quiero… para…» y cita la pregunta de la entrevista de donde sale.
 - Tiene criterios de aceptación en formato Dado / Cuando / Entonces.
-- Fue estimada en puntos por el equipo de desarrollo.
+- Fue estimada en puntos por el equipo.
 - Sus dependencias están terminadas o entran en el mismo sprint.
 - Es lo bastante pequeña para terminarse dentro del sprint.
 
@@ -355,3 +355,46 @@ Una historia está terminada cuando:
 - Los mensajes al usuario están en español y son claros.
 - Se probaron sus criterios de aceptación y el resultado quedó registrado.
 - Se demostró en la Sprint Review y el Product Owner la aceptó.
+
+## Sprint 1
+
+### Sprint Planning
+
+- **Fecha:** 14 de diciembre de 2026, 8:09 p. m.
+- **Duración del sprint:** del 14 al 16 de diciembre de 2026.
+- **Objetivo del Sprint:** dejar el cuaderno. Laura puede registrar al cliente con su moto y abrir la orden, el mecánico actualiza el estado y cualquiera puede consultar por la placa en qué va la moto, sin perder la información al cerrar el programa.
+
+**Historias comprometidas** (todas de prioridad alta):
+
+| Historia | Prioridad | Puntos |
+|---|---|---|
+| HU-REG-01 · Registrar cliente | Alta | 5 |
+| HU-REG-02 · Registrar moto con placa válida | Alta | 3 |
+| HU-ORD-01 · Abrir orden de servicio | Alta | 3 |
+| HU-ORD-02 · Cambiar el estado de la moto | Alta | 2 |
+| HU-CON-01 · Consultar estado por placa | Alta | 2 |
+| **Total comprometido** | | **15** |
+
+### Sprint Backlog
+
+| Código | Tarea | Responsable | Estado |
+|---|---|---|---|
+| **HU-REG-01** | **Registrar cliente** | | |
+| HU-REG-01.01 | Crear la estructura del programa: `main.py` con el menú principal | Jeyson Vargas | Por hacer |
+| HU-REG-01.02 | Guardar y cargar la información en `datos.json` (al abrir el programa y después de cada cambio) | Jeyson Vargas | Por hacer |
+| HU-REG-01.03 | Registrar cliente con validaciones (campos vacíos, solo números, cédula repetida) y mensajes claros | Jeyson Vargas | Por hacer |
+| HU-REG-01.04 | Probar los criterios de aceptación de HU-REG-01 y registrar el resultado | Santiago Cifuentes | Por hacer |
+| **HU-REG-02** | **Registrar moto con placa válida** | | |
+| HU-REG-02.01 | Validar la placa: formato ABC12D, convertir a mayúsculas y rechazar repetidas | Jeyson Vargas | Por hacer |
+| HU-REG-02.02 | Registrar la moto asociada a la cédula del cliente, con kilometraje validado | Jeyson Vargas | Por hacer |
+| HU-REG-02.03 | Probar los criterios de aceptación de HU-REG-02 y registrar el resultado | Santiago Cifuentes | Por hacer |
+| **HU-ORD-01** | **Abrir orden de servicio** | | |
+| HU-ORD-01.01 | Abrir la orden con número, fecha de ingreso, lo que le pasa a la moto y estado Recibida | Jeyson Vargas | Por hacer |
+| HU-ORD-01.02 | Validar placa no registrada y orden ya abierta; permitir nueva orden si la moto ya se entregó | Jeyson Vargas | Por hacer |
+| HU-ORD-01.03 | Probar los criterios de aceptación de HU-ORD-01 y registrar el resultado | Santiago Cifuentes | Por hacer |
+| **HU-ORD-02** | **Cambiar el estado de la moto** | | |
+| HU-ORD-02.01 | Avanzar al siguiente estado mostrando el actual y el siguiente; guardar fecha de entrega y bloquear Entregada | Jeyson Vargas | Por hacer |
+| HU-ORD-02.02 | Probar los criterios de aceptación de HU-ORD-02 y registrar el resultado | Santiago Cifuentes | Por hacer |
+| **HU-CON-01** | **Consultar estado por placa** | | |
+| HU-CON-01.01 | Buscar por placa y mostrar estado, fecha de ingreso y lo que le pasa; mensajes de placa no registrada o moto fuera del taller | Jeyson Vargas | Por hacer |
+| HU-CON-01.02 | Probar los criterios de aceptación de HU-CON-01 y registrar el resultado | Santiago Cifuentes | Por hacer |
