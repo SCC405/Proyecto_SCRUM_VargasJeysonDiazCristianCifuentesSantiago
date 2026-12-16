@@ -1,0 +1,32 @@
+from datos import guardar
+
+def buscar_cliente_por_cedula (datos,cedula):
+    for cliente in datos ["clientes"]:
+        if cliente ["cedula"] == cedula:
+            return cliente
+
+    return None
+
+def registrar_cliente (datos, nombre, cedula, celular):
+    nombre = nombre.strip()
+    cedula = cedula.strip()
+    celular = celular.strip()
+
+    if not nombre or not cedula or not celular:
+        return False, "Error: debes llenar nombre, cedula y celular."
+
+    if buscar_cliente_por_cedula(datos, cedula) is not None:
+        return False, "Error: ya existe un cliente registrado con esta cedula."
+
+    if not celular.isdigit():
+        return False, "Error: el celular solo debe tener numeros"
+
+    nuevo_cliente = {
+        "nombre" : nombre,
+        "cedula" : cedula,
+        "celular" : celular,
+    }
+
+    datos["clientes"].append(nuevo_cliente)
+    guardar(datos)
+    return True, f"Cliente {nombre} registrado con exito."
