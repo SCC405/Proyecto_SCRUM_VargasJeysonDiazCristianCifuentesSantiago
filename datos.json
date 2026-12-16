@@ -6,6 +6,14 @@
             "celular": "3003401621"
         }
     ],
-    "motos": [],
+    "motos": [
+        {
+            "placa": "ABC10C",
+            "marca": "Yamaha",
+            "modelo": "2017",
+            "kilometraje": 12400,
+            "cedula_cliente": "1099888777"
+        }
+    ],
     "ordenes": []
 }

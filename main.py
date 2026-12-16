@@ -1,9 +1,11 @@
 from datos import cargar_datos
 from logyca import registrar_cliente
+from logyca import registrar_moto
 
 def mostrar_menu ():
     print("\n--- MOTO RAPIDO - MENU PRINCIPAL ---")
     print("1. Registrar cliente")
+    print("2. Registrar moto")
     print("0. Salir")
 
 def registro_cliente (datos):
@@ -15,6 +17,17 @@ def registro_cliente (datos):
     exito, mensaje = registrar_cliente(datos, nombre, cedula, celular)
     print(mensaje)
 
+def opcion_registrar_moto(datos):
+    print("\n--- Registrar moto ---")
+    placa = input("Placa (ej. ABC12D): ")
+    marca = input("Marca: ")
+    modelo = input("Modelo: ")
+    kilometraje = input("Kilometraje: ")
+    cedula_cliente = input("Cédula del cliente: ")
+
+    exito, mensaje = registrar_moto(datos, placa, marca, modelo, kilometraje, cedula_cliente)
+    print(mensaje)
+
 def main():
     datos = cargar_datos()
 
@@ -24,6 +37,9 @@ def main():
 
         if opcion == "1":
             registro_cliente(datos)
+
+        elif opcion =="2":
+            opcion_registrar_moto(datos)
 
         elif opcion == "0":
             print("\nEscogiste la opcion de salir")
