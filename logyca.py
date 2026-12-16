@@ -1,4 +1,5 @@
 from datos import guardar
+from datos import buscar_placa
 
 def buscar_cliente_por_cedula (datos,cedula):
     for cliente in datos ["clientes"]:
@@ -34,6 +35,9 @@ def registrar_cliente (datos, nombre, cedula, celular):
 def validar_placa(placa):
     placa=placa.upper()
     if len(placa)==6 and placa[0:3].isalpha() and placa[3:5].isdigit() and placa[5].isalpha():
+        if buscar_placa(placa) is not None:
+            print("La placa ya se encuentra registrada")
+            return None  
         return placa
     else:
         print("La placa debe tener el formato ABC12D")
