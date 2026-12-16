@@ -9,3 +9,11 @@ def cargar_datos():
     with open(nom_arch, "r", encoding="utf-8") as archivo:
         datos = json.load(archivo)
     return datos
+
+def buscar_placa(placa):
+    datos = cargar_datos()
+    placa = placa.upper()
+    for moto in datos["motos"]:
+        if moto["placa"] == placa:
+            return moto
+    return None
