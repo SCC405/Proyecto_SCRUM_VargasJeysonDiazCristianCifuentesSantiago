@@ -30,3 +30,12 @@ def registrar_cliente (datos, nombre, cedula, celular):
     datos["clientes"].append(nuevo_cliente)
     guardar(datos)
     return True, f"Cliente {nombre} registrado con exito."
+
+def validar_placa(placa):
+    placa=placa.upper()
+    if len(placa)==6 and placa[0:3].isalpha() and placa[3:5].isdigit() and placa[5].isalpha():
+        return placa
+    else:
+        print("La placa debe tener el formato ABC12D")
+        return None
+    
