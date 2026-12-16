@@ -13,13 +13,13 @@ def registrar_cliente (datos, nombre, cedula, celular):
     celular = celular.strip()
 
     if not nombre or not cedula or not celular:
-        return False, "Error: debes llenar nombre, cedula y celular."
+        return False, "\nError: debes llenar nombre, cedula y celular."
 
     if buscar_cliente_por_cedula(datos, cedula) is not None:
-        return False, "Error: ya existe un cliente registrado con esta cedula."
+        return False, "\nError: ya existe un cliente registrado con esta cedula."
 
     if not celular.isdigit():
-        return False, "Error: el celular solo debe tener numeros"
+        return False, "\nError: el celular solo debe tener numeros"
 
     nuevo_cliente = {
         "nombre" : nombre,
