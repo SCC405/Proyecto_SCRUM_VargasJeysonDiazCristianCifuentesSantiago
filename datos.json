@@ -1,1 +1,11 @@
-{"clientes":[],"motos":[],"ordenes":[]}
+{
+    "clientes": [
+        {
+            "nombre": "Jeyson",
+            "cedula": "1099888777",
+            "celular": "3003401621"
+        }
+    ],
+    "motos": [],
+    "ordenes": []
+}
