@@ -1,5 +1,4 @@
 from datos import guardar
-from datos import buscar_placa
 
 def buscar_cliente_por_cedula (datos,cedula):
     for cliente in datos ["clientes"]:
