@@ -489,3 +489,32 @@ Resultado: 5 de 5 criterios cumplen.
 | 3 | Moto sin orden en curso: indica que no está en el taller [C3] | Consultar una moto ya entregada | ⏳ Pendiente |
 | 4 | Placa en minúsculas se encuentra igual [C4] | Consultar `abc12d` | ⏳ Pendiente |
 | 5 | Funciona sin internet [C1] | Consultar con el wifi apagado | ⏳ Pendiente |
+
+### Sprint Review
+
+- **Fecha:** 17 de diciembre de 2026.
+- **Participantes:** Santiago Cifuentes (Product Owner), Cristian Daniel Díaz (Scrum Master), Jeyson Vargas (Equipo de desarrollo).
+- **Objetivo del Sprint:** dejar el cuaderno. Laura puede registrar al cliente con su moto y abrir la orden, el mecánico actualiza el estado y cualquiera puede consultar por la placa en qué va la moto, sin perder la información al cerrar el programa.
+- **Versión revisada:** commit `22f8ac3`.
+- **Demostración:** el equipo de desarrollo muestra el incremento en el video de sustentación, empezando con el archivo de datos vacío: registrar cliente, registrar moto, abrir la orden, avanzarla de Recibida a Entregada y cerrar y abrir el programa para comprobar que la información sigue guardada.
+
+**Resultado por historia.** El Product Owner revisó cada criterio de aceptación con el registro de pruebas. Una historia que no cumple todos sus criterios se rechaza y vuelve al Product Backlog.
+
+| Historia | Puntos | Criterios cumplidos | Decisión del PO | Motivo |
+|---|---|---|---|---|
+| HU-REG-01 · Registrar cliente | 5 | 4 de 5 | ❌ Rechazada | El criterio 2 se cumple en parte: la cédula y el celular con letras ya se rechazan, pero con un campo vacío el mensaje no dice exactamente cuál dato falta. |
+| HU-REG-02 · Registrar moto con placa válida | 3 | 6 de 6 | ✅ Aceptada | Cumple todos sus criterios, incluida la validación de la placa ABC12D sin repetir [C4]. |
+| HU-ORD-01 · Abrir orden de servicio | 3 | 5 de 5 | ✅ Aceptada | Cumple todos sus criterios. |
+| HU-ORD-02 · Cambiar el estado de la moto | 2 | 5 de 5 | ✅ Aceptada | Cumple todos sus criterios. |
+| HU-CON-01 · Consultar estado por placa | 2 | 0 de 5 | ❌ Rechazada | No se terminó en el sprint: la consulta no está en el menú del programa. |
+| **Total** | **15** | | **8 puntos aceptados** | 3 de 5 historias aceptadas |
+
+**Observaciones del Product Owner (como Don Hernán):**
+- El programa ya reemplaza el cuaderno para registrar motos y seguir sus órdenes, y la información no se pierde al cerrarlo.
+- Falta lo que más preguntan los clientes: consultar por la placa en qué va la moto. Por eso HU-CON-01 es lo primero del Sprint 2, junto con el ajuste del mensaje de HU-REG-01.
+- Al pasar una moto a Lista, el programa ya muestra el celular del cliente. Eso no estaba en el alcance comprometido del Sprint 1, así que no se tuvo en cuenta para aceptar HU-ORD-02.
+- HU-REG-01 y HU-CON-01 vuelven al Product Backlog con prioridad alta.
+
+### Retrospectiva y métricas
+
+*Pendiente.*
