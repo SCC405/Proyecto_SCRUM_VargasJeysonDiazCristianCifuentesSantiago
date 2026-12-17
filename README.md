@@ -629,3 +629,11 @@ Las cinco historias del Sprint 1 se aceptaron en la Sprint Review y salen del Pr
 | **Total** | | **14** |
 
 HU-CON-02 (2 puntos) ya no cabe en la capacidad; queda en el Product Backlog con HU-ACC-03 y HU-REP-02 para el sprint siguiente. Las fechas y las tareas del Sprint 2 se definen en su Sprint Planning.
+
+## Video de presentación del proyecto
+
+En el siguiente video se presenta el proyecto **MotoRápido**, su funcionamiento y las principales funcionalidades desarrolladas para la gestión de clientes, motocicletas y órdenes de servicio del taller.
+
+[Ver video de presentación en YouTube](https://youtu.be/SXVGs2s1wAQ)
+
+[![Video de presentación de MotoRápido](https://img.youtube.com/vi/SXVGs2s1wAQ/0.jpg)](https://youtu.be/SXVGs2s1wAQ)
