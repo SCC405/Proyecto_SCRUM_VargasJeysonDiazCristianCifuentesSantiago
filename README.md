@@ -14,7 +14,7 @@ Primera versión de un programa de consola en Python que reemplaza el cuaderno d
 ## Enlaces
 
 - Video de sustentación (YouTube): *pendiente*
-- Tablero Kanban: *pendiente*
+- Tablero Kanban (GitHub Projects): https://github.com/users/SCC405/projects/3
 
 ## Cómo ejecutar el programa
 
@@ -418,3 +418,70 @@ Una historia está terminada cuando:
   ![Kanban mitad Sprint 1](Pendiente)
 - **Final del Sprint 1:**
   ![Kanban final Sprint 1](Pendiente)
+
+### Registro de pruebas de aceptación (Sprint 1)
+
+Responsable: Santiago Cifuentes (Product Owner). Cada criterio de aceptación se probó a mano ejecutando `python main.py`, empezando con el archivo de datos vacío (`{"clientes": [], "motos": [], "ordenes": []}`).
+
+**Datos de prueba**
+- Cliente: Ana Pérez · cédula 1012345678 · celular 3001112233
+- Moto: placa ABC12D · Yamaha · FZ 2.0 · 12000 km
+
+**Fecha de las pruebas:** 16 de diciembre de 2026 · **Última versión probada:** commit `55d6097`
+
+#### HU-REG-01 · Registrar cliente
+
+| # | Criterio | Cómo se probó | Resultado |
+|---|---|---|---|
+| 1 | Registro con mensaje de confirmación | Registrar a Ana Pérez con datos válidos | ✅ Cumple: «Cliente Ana Pérez registrado con exito.» |
+| 2 | Campo vacío o cédula/celular con letras: no se guarda y el mensaje dice qué corregir | Dejar el nombre vacío · cédula `10A22` · celular `30O1` | ❌ No cumple: la cédula `10A22` se guardó. Con un campo vacío el mensaje no dice cuál falta («debes llenar nombre, cedula y celular») |
+| 3 | Cédula repetida: avisa y no duplica | Registrar otra vez la cédula 1012345678 | ✅ Cumple: «ya existe un cliente registrado con esta cedula» |
+| 4 | Funciona sin internet [C1] | Registrar con el wifi apagado | ✅ Cumple: el programa solo usa `json` y archivos locales |
+| 5 | El cliente sigue guardado al cerrar y abrir [C2] | Registrar, salir con 0, volver a abrir y revisar `datos.json` | ✅ Cumple |
+
+Resultado: 4 de 5 criterios cumplen. Se probó en los commits `ff5c49d` y `55d6097` con el mismo resultado.
+
+Observación: si `datos.json` no existe, el programa se cierra con un error de Python al abrirlo.
+
+#### HU-REG-02 · Registrar moto con placa válida
+
+| # | Criterio | Cómo se probó | Resultado |
+|---|---|---|---|
+| 1 | La moto queda guardada y asociada al cliente | Registrar ABC12D con la cédula 1012345678 | ✅ Cumple: «Moto ABC12D registrada correctamente.» y queda con `cedula_cliente` 1012345678 |
+| 2 | Placa con formato inválido se rechaza mostrando el formato ABC12D [C4] [C3] | Placas `AB123D`, `ABC123`, `1BC12D` | ✅ Cumple: «la placa debe tener el formato ABC12D (3 letras, 2 números y 1 letra en mayúsculas)» |
+| 3 | Placa repetida no se guarda [C4] [C3] | Registrar ABC12D por segunda vez | ✅ Cumple: «ya existe una moto registrada con esa placa» |
+| 4 | Placa en minúsculas se guarda en mayúsculas [C4] | Registrar `xyz34e` | ✅ Cumple: se guardó `XYZ34E` |
+| 5 | Kilometraje con letras o negativo, o cédula inexistente: no se guarda [C3] | Kilometraje `12a00` y `-5` · cédula 999 | ✅ Cumple: «el kilometraje debe ser un número entero positivo» · «no existe un cliente con esa cédula. Registra primero al cliente» |
+| 6 | La moto sigue guardada al cerrar y abrir [C2] | Registrar, salir con 0, volver a abrir y revisar `datos.json` | ✅ Cumple |
+
+Resultado: 6 de 6 criterios cumplen.
+
+#### HU-ORD-01 · Abrir orden de servicio
+
+| # | Criterio | Cómo se probó | Resultado |
+|---|---|---|---|
+| 1 | Orden con número, fecha de ingreso y estado Recibida | Abrir orden para ABC12D: «No prende» | ⏳ Pendiente: sin código |
+| 2 | Placa no registrada: no se abre y pide registrar la moto [C3] | Abrir orden para `ZZZ99Z` | ⏳ Pendiente |
+| 3 | Moto con orden sin entregar: no crea otra [C3] | Abrir una segunda orden para ABC12D | ⏳ Pendiente |
+| 4 | Moto ya entregada: se abre nueva orden sin registrarla otra vez | Llevar la orden a Entregada y abrir otra | ⏳ Pendiente |
+| 5 | La orden sigue guardada al cerrar y abrir [C2] | Abrir orden, salir y volver a abrir | ⏳ Pendiente |
+
+#### HU-ORD-02 · Cambiar el estado de la moto
+
+| # | Criterio | Cómo se probó | Resultado |
+|---|---|---|---|
+| 1 | Avanza en orden: Recibida → Diagnóstico → Reparación → Lista → Entregada | Avanzar la orden de ABC12D cuatro veces | ⏳ Pendiente: sin código |
+| 2 | Muestra el estado actual y el siguiente, sin escribirlos [C3] | Revisar la pantalla antes de confirmar | ⏳ Pendiente |
+| 3 | Mensaje «La moto ABC12D pasó a …» [C3] | Revisar el mensaje después de cada cambio | ⏳ Pendiente |
+| 4 | En Entregada guarda la fecha de entrega y no admite más cambios | Intentar avanzar una orden entregada | ⏳ Pendiente |
+| 5 | El estado se conserva al cerrar y abrir [C2] | Cambiar estado, salir y volver a abrir | ⏳ Pendiente |
+
+#### HU-CON-01 · Consultar estado por placa
+
+| # | Criterio | Cómo se probó | Resultado |
+|---|---|---|---|
+| 1 | Muestra estado, fecha de ingreso y lo que le pasa | Consultar ABC12D con orden en curso | ⏳ Pendiente: sin código |
+| 2 | Placa no registrada: «No hay ninguna moto con la placa …» [C3] | Consultar `ZZZ99Z` | ⏳ Pendiente |
+| 3 | Moto sin orden en curso: indica que no está en el taller [C3] | Consultar una moto ya entregada | ⏳ Pendiente |
+| 4 | Placa en minúsculas se encuentra igual [C4] | Consultar `abc12d` | ⏳ Pendiente |
+| 5 | Funciona sin internet [C1] | Consultar con el wifi apagado | ⏳ Pendiente |
