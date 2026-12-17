@@ -7,7 +7,9 @@ from logyca import (
     obtener_info_avance_orden,
     registrar_cliente,
     registrar_moto,
+    consultar_estado_por_placa
 )
+
 
 def mostrar_menu ():
     print("\n--- MOTO RAPIDO - MENU PRINCIPAL ---")
@@ -15,6 +17,7 @@ def mostrar_menu ():
     print("2. Registrar moto")
     print("3. Abrir orden de servicio")
     print("4. Cambiar estado de orden")
+    print("5. Consultar estado por placa")
     print("0. Salir")
 
 def registro_cliente (datos):
@@ -63,6 +66,12 @@ def opcion_cambiar_estado_orden(datos):
     else:
         print("Cambio de estado cancelado.")
 
+def opcion_consultar_por_placa(datos):
+    print("\n--- Consultar estado por placa ---")
+    placa = input("Placa de la moto (ej. ABC12D): ")
+    mensaje = consultar_estado_por_placa(datos, placa)
+    print(mensaje)
+
 def main():
     datos = cargar_datos()
 
@@ -81,6 +90,9 @@ def main():
 
         elif opcion == "4":
             opcion_cambiar_estado_orden(datos)
+            
+        elif opcion == "5":
+            opcion_consultar_por_placa(datos)
 
         elif opcion == "0":
             print("\nEscogiste la opcion de salir")
