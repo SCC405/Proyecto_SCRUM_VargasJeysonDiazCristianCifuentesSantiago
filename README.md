@@ -18,7 +18,31 @@ Primera versión de un programa de consola en Python que reemplaza el cuaderno d
 
 ## Cómo ejecutar el programa
 
-*Pendiente: se completa con el incremento del Sprint 1.*
+**Requisitos:** Python 3 (no necesita internet ni instalar librerías; solo usa la biblioteca estándar).
+
+1. Clonar el repositorio:
+   ```
+   git clone https://github.com/SCC405/Proyecto_SCRUM_VargasJeysonDiazCristianCifuentesSantiago.git
+   cd Proyecto_SCRUM_VargasJeysonDiazCristianCifuentesSantiago
+   ```
+2. Ejecutar el programa:
+   ```
+   python main.py
+   ```
+3. Elegir una opción del menú:
+
+| Opción | Qué hace | Historia |
+|---|---|---|
+| 1 | Registrar cliente | HU-REG-01 |
+| 2 | Registrar moto | HU-REG-02 |
+| 3 | Abrir orden de servicio | HU-ORD-01 |
+| 4 | Cambiar estado de orden | HU-ORD-02 |
+| 5 | Consultar estado por placa | HU-CON-01 |
+| 0 | Salir | — |
+
+La información se guarda en el archivo `datos.json`, en la misma carpeta del programa, después de cada cambio. Para empezar sin datos, el archivo debe contener `{"clientes": [], "motos": [], "ordenes": []}`.
+
+**Archivos:** `main.py` (menú), `logyca.py` (reglas de cada historia), `datos.py` (guardar y cargar el JSON) y `datos.json` (datos).
 
 ## Visión del proyecto
 
