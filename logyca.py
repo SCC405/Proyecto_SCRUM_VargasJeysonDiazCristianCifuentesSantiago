@@ -207,3 +207,21 @@ def avanzar_estado_orden(datos, placa):
 
     guardar(datos)
     return True, f"La moto {orden['placa']} pasó a {siguiente_estado}."
+
+def consultar_estado_por_placa(datos, placa):
+    """Muestra en qué va la moto: estado, fecha de ingreso y lo que le pasa."""
+    placa = placa.strip().upper()
+    if not placa:
+        return False, "Error: debes ingresar la placa de la moto."
+    if buscar_moto_por_placa(datos, placa) is None:
+        return False, f"No hay ninguna moto con la placa {placa}."
+    orden = buscar_orden_abierta_por_placa(datos, placa)
+    if orden is None:
+        return False, f"La moto {placa} no está en el taller: no tiene una orden en curso."
+    return True, (
+        f"Moto {placa} | Orden #{orden['numero']}\n"
+        f"Estado: {orden['estado']}\n"
+        f"Fecha de ingreso: {orden['fecha_ingreso']}\n"
+        f"Lo que le pasa: {orden['descripcion']}"
+    )
+    
