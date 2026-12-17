@@ -380,24 +380,24 @@ Una historia está terminada cuando:
 | Código | Tarea | Responsable | Estado |
 |---|---|---|---|
 | **HU-REG-01** | **Registrar cliente** | | |
-| HU-REG-01.01 | Crear la estructura del programa: `main.py` con el menú principal | Jeyson Vargas | Por hacer |
-| HU-REG-01.02 | Guardar y cargar la información en `datos.json` (al abrir el programa y después de cada cambio) | Jeyson Vargas | Por hacer |
-| HU-REG-01.03 | Registrar cliente con validaciones (campos vacíos, solo números, cédula repetida) y mensajes claros | Jeyson Vargas | Por hacer |
-| HU-REG-01.04 | Probar los criterios de aceptación de HU-REG-01 y registrar el resultado | Santiago Cifuentes | Por hacer |
+| HU-REG-01.01 | Crear la estructura del programa: `main.py` con el menú principal | Jeyson Vargas | Hecho |
+| HU-REG-01.02 | Guardar y cargar la información en `datos.json` (al abrir el programa y después de cada cambio) | Jeyson Vargas | Hecho |
+| HU-REG-01.03 | Registrar cliente con validaciones (campos vacíos, solo números, cédula repetida) y mensajes claros | Jeyson Vargas | Hecho |
+| HU-REG-01.04 | Probar los criterios de aceptación de HU-REG-01 y registrar el resultado | Santiago Cifuentes | Hecho |
 | **HU-REG-02** | **Registrar moto con placa válida** | | |
-| HU-REG-02.01 | Validar la placa: formato ABC12D, convertir a mayúsculas y rechazar repetidas | Jeyson Vargas | Por hacer |
-| HU-REG-02.02 | Registrar la moto asociada a la cédula del cliente, con kilometraje validado | Jeyson Vargas | Por hacer |
-| HU-REG-02.03 | Probar los criterios de aceptación de HU-REG-02 y registrar el resultado | Santiago Cifuentes | Por hacer |
+| HU-REG-02.01 | Validar la placa: formato ABC12D, convertir a mayúsculas y rechazar repetidas | Jeyson Vargas | Hecho |
+| HU-REG-02.02 | Registrar la moto asociada a la cédula del cliente, con kilometraje validado | Jeyson Vargas | Hecho |
+| HU-REG-02.03 | Probar los criterios de aceptación de HU-REG-02 y registrar el resultado | Santiago Cifuentes | Hecho |
 | **HU-ORD-01** | **Abrir orden de servicio** | | |
-| HU-ORD-01.01 | Abrir la orden con número, fecha de ingreso, lo que le pasa a la moto y estado Recibida | Jeyson Vargas | Por hacer |
-| HU-ORD-01.02 | Validar placa no registrada y orden ya abierta; permitir nueva orden si la moto ya se entregó | Jeyson Vargas | Por hacer |
-| HU-ORD-01.03 | Probar los criterios de aceptación de HU-ORD-01 y registrar el resultado | Santiago Cifuentes | Por hacer |
+| HU-ORD-01.01 | Abrir la orden con número, fecha de ingreso, lo que le pasa a la moto y estado Recibida | Jeyson Vargas | Hecho |
+| HU-ORD-01.02 | Validar placa no registrada y orden ya abierta; permitir nueva orden si la moto ya se entregó | Jeyson Vargas | Hecho |
+| HU-ORD-01.03 | Probar los criterios de aceptación de HU-ORD-01 y registrar el resultado | Santiago Cifuentes | Hecho |
 | **HU-ORD-02** | **Cambiar el estado de la moto** | | |
-| HU-ORD-02.01 | Avanzar al siguiente estado mostrando el actual y el siguiente; guardar fecha de entrega y bloquear Entregada | Jeyson Vargas | Por hacer |
-| HU-ORD-02.02 | Probar los criterios de aceptación de HU-ORD-02 y registrar el resultado | Santiago Cifuentes | Por hacer |
+| HU-ORD-02.01 | Avanzar al siguiente estado mostrando el actual y el siguiente; guardar fecha de entrega y bloquear Entregada | Jeyson Vargas | Hecho |
+| HU-ORD-02.02 | Probar los criterios de aceptación de HU-ORD-02 y registrar el resultado | Santiago Cifuentes | Hecho |
 | **HU-CON-01** | **Consultar estado por placa** | | |
-| HU-CON-01.01 | Buscar por placa y mostrar estado, fecha de ingreso y lo que le pasa; mensajes de placa no registrada o moto fuera del taller | Jeyson Vargas | Por hacer |
-| HU-CON-01.02 | Probar los criterios de aceptación de HU-CON-01 y registrar el resultado | Santiago Cifuentes | Por hacer |
+| HU-CON-01.01 | Buscar por placa y mostrar estado, fecha de ingreso y lo que le pasa; mensajes de placa no registrada o moto fuera del taller | Jeyson Vargas | Hecho |
+| HU-CON-01.02 | Probar los criterios de aceptación de HU-CON-01 y registrar el resultado | Santiago Cifuentes | Hecho |
 ### Reuniones y Daily Stand ups
 #### Reunión 1 — Socialización del proyecto, roles y asignación de tareas
 - **Fecha:** [14 de diciembre de 2026]
