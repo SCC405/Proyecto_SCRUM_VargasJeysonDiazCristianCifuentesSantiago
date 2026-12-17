@@ -427,19 +427,19 @@ Responsable: Santiago Cifuentes (Product Owner). Cada criterio de aceptación se
 - Cliente: Ana Pérez · cédula 1012345678 · celular 3001112233
 - Moto: placa ABC12D · Yamaha · FZ 2.0 · 12000 km
 
-**Fecha de las pruebas:** 16 de diciembre de 2026 · **Última versión probada:** commit `55d6097`
+**Fecha de las pruebas:** 16 y 17 de diciembre de 2026 · **Última versión probada:** commit `22f8ac3`
 
 #### HU-REG-01 · Registrar cliente
 
 | # | Criterio | Cómo se probó | Resultado |
 |---|---|---|---|
 | 1 | Registro con mensaje de confirmación | Registrar a Ana Pérez con datos válidos | ✅ Cumple: «Cliente Ana Pérez registrado con exito.» |
-| 2 | Campo vacío o cédula/celular con letras: no se guarda y el mensaje dice qué corregir | Dejar el nombre vacío · cédula `10A22` · celular `30O1` | ❌ No cumple: la cédula `10A22` se guardó. Con un campo vacío el mensaje no dice cuál falta («debes llenar nombre, cedula y celular») |
+| 2 | Campo vacío o cédula/celular con letras: no se guarda y el mensaje dice qué corregir | Dejar el nombre vacío · cédula `10A22` · celular `30O1` | ⚠️ Cumple en parte: la cédula `10A22` y el celular `30O1` se rechazan con «la cedula solo debe tener numeros» y «el celular solo debe tener numeros». Con un campo vacío el mensaje no dice cuál falta («debes llenar nombre, cedula y celular») |
 | 3 | Cédula repetida: avisa y no duplica | Registrar otra vez la cédula 1012345678 | ✅ Cumple: «ya existe un cliente registrado con esta cedula» |
 | 4 | Funciona sin internet [C1] | Registrar con el wifi apagado | ✅ Cumple: el programa solo usa `json` y archivos locales |
 | 5 | El cliente sigue guardado al cerrar y abrir [C2] | Registrar, salir con 0, volver a abrir y revisar `datos.json` | ✅ Cumple |
 
-Resultado: 4 de 5 criterios cumplen. Se probó en los commits `ff5c49d` y `55d6097` con el mismo resultado.
+Resultado: 4 de 5 criterios cumplen y el criterio 2 cumple en parte. En los commits `ff5c49d` y `55d6097` la cédula con letras se guardaba; se corrigió en el commit `22f8ac3`.
 
 Observación: si `datos.json` no existe, el programa se cierra con un error de Python al abrirlo.
 
@@ -460,21 +460,25 @@ Resultado: 6 de 6 criterios cumplen.
 
 | # | Criterio | Cómo se probó | Resultado |
 |---|---|---|---|
-| 1 | Orden con número, fecha de ingreso y estado Recibida | Abrir orden para ABC12D: «No prende» | ⏳ Pendiente: sin código |
-| 2 | Placa no registrada: no se abre y pide registrar la moto [C3] | Abrir orden para `ZZZ99Z` | ⏳ Pendiente |
-| 3 | Moto con orden sin entregar: no crea otra [C3] | Abrir una segunda orden para ABC12D | ⏳ Pendiente |
-| 4 | Moto ya entregada: se abre nueva orden sin registrarla otra vez | Llevar la orden a Entregada y abrir otra | ⏳ Pendiente |
-| 5 | La orden sigue guardada al cerrar y abrir [C2] | Abrir orden, salir y volver a abrir | ⏳ Pendiente |
+| 1 | Orden con número, fecha de ingreso y estado Recibida | Abrir orden para ABC12D: «No prende» | ✅ Cumple: «Orden #1 creada para la moto ABC12D (Estado: Recibida, Fecha: …)» |
+| 2 | Placa no registrada: no se abre y pide registrar la moto [C3] | Abrir orden para `ZZZ99Z` | ✅ Cumple: «esa placa no está registrada. Primero hay que registrar la moto» |
+| 3 | Moto con orden sin entregar: no crea otra [C3] | Abrir una segunda orden para ABC12D | ✅ Cumple: «esa moto ya está en el taller con una orden abierta» |
+| 4 | Moto ya entregada: se abre nueva orden sin registrarla otra vez | Llevar la orden a Entregada y abrir otra con `abc12d` | ✅ Cumple: se creó la orden #2 |
+| 5 | La orden sigue guardada al cerrar y abrir [C2] | Abrir orden, salir con 0, volver a abrir y revisar `datos.json` | ✅ Cumple |
+
+Resultado: 5 de 5 criterios cumplen.
 
 #### HU-ORD-02 · Cambiar el estado de la moto
 
 | # | Criterio | Cómo se probó | Resultado |
 |---|---|---|---|
-| 1 | Avanza en orden: Recibida → Diagnóstico → Reparación → Lista → Entregada | Avanzar la orden de ABC12D cuatro veces | ⏳ Pendiente: sin código |
-| 2 | Muestra el estado actual y el siguiente, sin escribirlos [C3] | Revisar la pantalla antes de confirmar | ⏳ Pendiente |
-| 3 | Mensaje «La moto ABC12D pasó a …» [C3] | Revisar el mensaje después de cada cambio | ⏳ Pendiente |
-| 4 | En Entregada guarda la fecha de entrega y no admite más cambios | Intentar avanzar una orden entregada | ⏳ Pendiente |
-| 5 | El estado se conserva al cerrar y abrir [C2] | Cambiar estado, salir y volver a abrir | ⏳ Pendiente |
+| 1 | Avanza en orden: Recibida → Diagnóstico → Reparación → Lista → Entregada | Avanzar la orden de ABC12D cuatro veces | ✅ Cumple |
+| 2 | Muestra el estado actual y el siguiente, sin escribirlos [C3] | Revisar la pantalla antes de confirmar | ✅ Cumple: «Estado actual: Recibida \| Siguiente estado: Diagnóstico» y se confirma con s/n |
+| 3 | Mensaje «La moto ABC12D pasó a …» [C3] | Revisar el mensaje después de cada cambio | ✅ Cumple: «La moto ABC12D pasó a Diagnóstico.» |
+| 4 | En Entregada guarda la fecha de entrega y no admite más cambios | Intentar avanzar una orden entregada | ✅ Cumple: guarda `fecha_entrega` y responde «la moto ABC12D no tiene una orden abierta» |
+| 5 | El estado se conserva al cerrar y abrir [C2] | Cambiar estado, salir y volver a abrir | ✅ Cumple |
+
+Resultado: 5 de 5 criterios cumplen.
 
 #### HU-CON-01 · Consultar estado por placa
 
