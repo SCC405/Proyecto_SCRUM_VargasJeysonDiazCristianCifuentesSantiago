@@ -637,3 +637,9 @@ En el siguiente video se presenta el proyecto **MotoRápido**, su funcionamiento
 [Ver video de presentación en YouTube](https://youtu.be/SXVGs2s1wAQ)
 
 [![Video de presentación de MotoRápido](https://img.youtube.com/vi/SXVGs2s1wAQ/0.jpg)](https://youtu.be/SXVGs2s1wAQ)
+
+## Transcripción de la sustentación del proyecto
+
+Como evidencia de la sustentación del proyecto **MotoRápido**, se adjunta la transcripción de la reunión realizada mediante Microsoft Teams el 17 de diciembre de 2026, en la cual se presentó el funcionamiento del sistema y el desarrollo del proyecto bajo la metodología SCRUM.
+
+[Descargar transcripción de la sustentación (.docx)](./documentation/sustentacion_SCRUM_transcripcion.docx)
