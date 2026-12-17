@@ -427,19 +427,19 @@ Responsable: Santiago Cifuentes (Product Owner). Cada criterio de aceptación se
 - Cliente: Ana Pérez · cédula 1012345678 · celular 3001112233
 - Moto: placa ABC12D · Yamaha · FZ 2.0 · 12000 km
 
-**Fecha de las pruebas:** 16 de diciembre de 2026 · **Última versión probada:** commit `55d6097`
+**Fecha de las pruebas:** 16 y 17 de diciembre de 2026 · **Última versión probada:** commit `22f8ac3`
 
 #### HU-REG-01 · Registrar cliente
 
 | # | Criterio | Cómo se probó | Resultado |
 |---|---|---|---|
 | 1 | Registro con mensaje de confirmación | Registrar a Ana Pérez con datos válidos | ✅ Cumple: «Cliente Ana Pérez registrado con exito.» |
-| 2 | Campo vacío o cédula/celular con letras: no se guarda y el mensaje dice qué corregir | Dejar el nombre vacío · cédula `10A22` · celular `30O1` | ❌ No cumple: la cédula `10A22` se guardó. Con un campo vacío el mensaje no dice cuál falta («debes llenar nombre, cedula y celular») |
+| 2 | Campo vacío o cédula/celular con letras: no se guarda y el mensaje dice qué corregir | Dejar el nombre vacío · cédula `10A22` · celular `30O1` | ⚠️ Cumple en parte: la cédula `10A22` y el celular `30O1` se rechazan con «la cedula solo debe tener numeros» y «el celular solo debe tener numeros». Con un campo vacío el mensaje no dice cuál falta («debes llenar nombre, cedula y celular») |
 | 3 | Cédula repetida: avisa y no duplica | Registrar otra vez la cédula 1012345678 | ✅ Cumple: «ya existe un cliente registrado con esta cedula» |
 | 4 | Funciona sin internet [C1] | Registrar con el wifi apagado | ✅ Cumple: el programa solo usa `json` y archivos locales |
 | 5 | El cliente sigue guardado al cerrar y abrir [C2] | Registrar, salir con 0, volver a abrir y revisar `datos.json` | ✅ Cumple |
 
-Resultado: 4 de 5 criterios cumplen. Se probó en los commits `ff5c49d` y `55d6097` con el mismo resultado.
+Resultado: 4 de 5 criterios cumplen y el criterio 2 cumple en parte. En los commits `ff5c49d` y `55d6097` la cédula con letras se guardaba; se corrigió en el commit `22f8ac3`.
 
 Observación: si `datos.json` no existe, el programa se cierra con un error de Python al abrirlo.
 
@@ -460,21 +460,25 @@ Resultado: 6 de 6 criterios cumplen.
 
 | # | Criterio | Cómo se probó | Resultado |
 |---|---|---|---|
-| 1 | Orden con número, fecha de ingreso y estado Recibida | Abrir orden para ABC12D: «No prende» | ⏳ Pendiente: sin código |
-| 2 | Placa no registrada: no se abre y pide registrar la moto [C3] | Abrir orden para `ZZZ99Z` | ⏳ Pendiente |
-| 3 | Moto con orden sin entregar: no crea otra [C3] | Abrir una segunda orden para ABC12D | ⏳ Pendiente |
-| 4 | Moto ya entregada: se abre nueva orden sin registrarla otra vez | Llevar la orden a Entregada y abrir otra | ⏳ Pendiente |
-| 5 | La orden sigue guardada al cerrar y abrir [C2] | Abrir orden, salir y volver a abrir | ⏳ Pendiente |
+| 1 | Orden con número, fecha de ingreso y estado Recibida | Abrir orden para ABC12D: «No prende» | ✅ Cumple: «Orden #1 creada para la moto ABC12D (Estado: Recibida, Fecha: …)» |
+| 2 | Placa no registrada: no se abre y pide registrar la moto [C3] | Abrir orden para `ZZZ99Z` | ✅ Cumple: «esa placa no está registrada. Primero hay que registrar la moto» |
+| 3 | Moto con orden sin entregar: no crea otra [C3] | Abrir una segunda orden para ABC12D | ✅ Cumple: «esa moto ya está en el taller con una orden abierta» |
+| 4 | Moto ya entregada: se abre nueva orden sin registrarla otra vez | Llevar la orden a Entregada y abrir otra con `abc12d` | ✅ Cumple: se creó la orden #2 |
+| 5 | La orden sigue guardada al cerrar y abrir [C2] | Abrir orden, salir con 0, volver a abrir y revisar `datos.json` | ✅ Cumple |
+
+Resultado: 5 de 5 criterios cumplen.
 
 #### HU-ORD-02 · Cambiar el estado de la moto
 
 | # | Criterio | Cómo se probó | Resultado |
 |---|---|---|---|
-| 1 | Avanza en orden: Recibida → Diagnóstico → Reparación → Lista → Entregada | Avanzar la orden de ABC12D cuatro veces | ⏳ Pendiente: sin código |
-| 2 | Muestra el estado actual y el siguiente, sin escribirlos [C3] | Revisar la pantalla antes de confirmar | ⏳ Pendiente |
-| 3 | Mensaje «La moto ABC12D pasó a …» [C3] | Revisar el mensaje después de cada cambio | ⏳ Pendiente |
-| 4 | En Entregada guarda la fecha de entrega y no admite más cambios | Intentar avanzar una orden entregada | ⏳ Pendiente |
-| 5 | El estado se conserva al cerrar y abrir [C2] | Cambiar estado, salir y volver a abrir | ⏳ Pendiente |
+| 1 | Avanza en orden: Recibida → Diagnóstico → Reparación → Lista → Entregada | Avanzar la orden de ABC12D cuatro veces | ✅ Cumple |
+| 2 | Muestra el estado actual y el siguiente, sin escribirlos [C3] | Revisar la pantalla antes de confirmar | ✅ Cumple: «Estado actual: Recibida \| Siguiente estado: Diagnóstico» y se confirma con s/n |
+| 3 | Mensaje «La moto ABC12D pasó a …» [C3] | Revisar el mensaje después de cada cambio | ✅ Cumple: «La moto ABC12D pasó a Diagnóstico.» |
+| 4 | En Entregada guarda la fecha de entrega y no admite más cambios | Intentar avanzar una orden entregada | ✅ Cumple: guarda `fecha_entrega` y responde «la moto ABC12D no tiene una orden abierta» |
+| 5 | El estado se conserva al cerrar y abrir [C2] | Cambiar estado, salir y volver a abrir | ✅ Cumple |
+
+Resultado: 5 de 5 criterios cumplen.
 
 #### HU-CON-01 · Consultar estado por placa
 
@@ -485,3 +489,90 @@ Resultado: 6 de 6 criterios cumplen.
 | 3 | Moto sin orden en curso: indica que no está en el taller [C3] | Consultar una moto ya entregada | ⏳ Pendiente |
 | 4 | Placa en minúsculas se encuentra igual [C4] | Consultar `abc12d` | ⏳ Pendiente |
 | 5 | Funciona sin internet [C1] | Consultar con el wifi apagado | ⏳ Pendiente |
+
+### Sprint Review
+
+- **Fecha:** 17 de diciembre de 2026.
+- **Participantes:** Santiago Cifuentes (Product Owner), Cristian Daniel Díaz (Scrum Master), Jeyson Vargas (Equipo de desarrollo).
+- **Objetivo del Sprint:** dejar el cuaderno. Laura puede registrar al cliente con su moto y abrir la orden, el mecánico actualiza el estado y cualquiera puede consultar por la placa en qué va la moto, sin perder la información al cerrar el programa.
+- **Versión revisada:** commit `22f8ac3`.
+- **Demostración:** el equipo de desarrollo muestra el incremento en el video de sustentación, empezando con el archivo de datos vacío: registrar cliente, registrar moto, abrir la orden, avanzarla de Recibida a Entregada y cerrar y abrir el programa para comprobar que la información sigue guardada.
+
+**Resultado por historia.** El Product Owner revisó cada criterio de aceptación con el registro de pruebas. Una historia que no cumple todos sus criterios se rechaza y vuelve al Product Backlog.
+
+| Historia | Puntos | Criterios cumplidos | Decisión del PO | Motivo |
+|---|---|---|---|---|
+| HU-REG-01 · Registrar cliente | 5 | 4 de 5 | ❌ Rechazada | El criterio 2 se cumple en parte: la cédula y el celular con letras ya se rechazan, pero con un campo vacío el mensaje no dice exactamente cuál dato falta. |
+| HU-REG-02 · Registrar moto con placa válida | 3 | 6 de 6 | ✅ Aceptada | Cumple todos sus criterios, incluida la validación de la placa ABC12D sin repetir [C4]. |
+| HU-ORD-01 · Abrir orden de servicio | 3 | 5 de 5 | ✅ Aceptada | Cumple todos sus criterios. |
+| HU-ORD-02 · Cambiar el estado de la moto | 2 | 5 de 5 | ✅ Aceptada | Cumple todos sus criterios. |
+| HU-CON-01 · Consultar estado por placa | 2 | 0 de 5 | ❌ Rechazada | No se terminó en el sprint: la consulta no está en el menú del programa. |
+| **Total** | **15** | | **8 puntos aceptados** | 3 de 5 historias aceptadas |
+
+**Observaciones del Product Owner (como Don Hernán):**
+- El programa ya reemplaza el cuaderno para registrar motos y seguir sus órdenes, y la información no se pierde al cerrarlo.
+- Falta lo que más preguntan los clientes: consultar por la placa en qué va la moto. Por eso HU-CON-01 es lo primero del Sprint 2, junto con el ajuste del mensaje de HU-REG-01.
+- Al pasar una moto a Lista, el programa ya muestra el celular del cliente. Eso no estaba en el alcance comprometido del Sprint 1, así que no se tuvo en cuenta para aceptar HU-ORD-02.
+- HU-REG-01 y HU-CON-01 vuelven al Product Backlog con prioridad alta.
+
+### Retrospectiva y métricas
+
+*Pendiente.*
+
+## Refinamiento del Product Backlog y Sprint 2
+
+### Solicitud de cambio
+
+Al terminar el Sprint 1, Don Hernán pidió:
+
+> «Muchachos, se me olvidaba: cuando una moto quede lista, quiero ver el número de celular del cliente en pantalla para llamarlo de una vez.»
+
+**Cómo se incorporó.** En el refinamiento del 17 de diciembre de 2026 el Product Owner la convirtió en una historia de usuario nueva de la épica E02 (Órdenes de servicio y seguimiento), porque ocurre cuando la orden pasa al estado Lista. El equipo la estimó en 1 punto y el Product Owner le dio prioridad alta: la pidió el cliente, es pequeña y ahorra llamadas en el taller. No se metió en el Sprint 1 porque llegó cuando ya estaba cerrado; queda para el Sprint 2.
+
+Durante el Sprint 1 el programa alcanzó a mostrar el celular al pasar a Lista, pero sin el nombre del dueño y fuera del alcance comprometido. Por eso no se contó en el Sprint 1 y la historia se planifica completa, con sus criterios, en el Sprint 2.
+
+##### HU-ORD-04 · Ver el celular del cliente cuando la moto queda lista
+**Como** Don Hernán, **quiero** que cuando una moto pase al estado Lista aparezca en pantalla el nombre y el celular de su dueño, **para** llamarlo de una vez y que recoja la moto.
+
+*Fuente: solicitud de cambio al cierre del Sprint 1 · Épica: E02 · Prioridad: Alta · Puntos: 1 · Depende de: HU-ORD-02*
+
+Criterios de aceptación:
+- **Dada** una orden que pasa a Lista, **cuando** se confirma el cambio de estado, **entonces** se muestra un mensaje como «La moto ABC12D está lista. Llamar a Ana Pérez al 3001112233». [C3]
+- **Dado** un cambio a cualquier otro estado, **cuando** se confirma, **entonces** no se muestra el celular, solo el mensaje del nuevo estado.
+- **Dado** el computador sin conexión a internet, **cuando** la moto pasa a Lista, **entonces** el celular se muestra normalmente. [C1]
+
+### Product Backlog repriorizado
+
+Las historias aceptadas en la Sprint Review (HU-REG-02, HU-ORD-01 y HU-ORD-02) salen del Product Backlog. Las rechazadas (HU-REG-01 y HU-CON-01) vuelven con prioridad alta y van primero, porque sin ellas no se cumple el objetivo de dejar el cuaderno. Después va la solicitud de cambio y luego el resto en el orden que ya tenía.
+
+| # | Código | Historia | Épica | Prioridad | Puntos | Depende de |
+|---|---|---|---|---|---|---|
+| 1 | HU-REG-01 | Registrar cliente (rechazada en la Review: falta el mensaje que dice qué dato está vacío) | E01 | Alta | 5 | — |
+| 2 | HU-CON-01 | Consultar estado por placa (rechazada en la Review: no se terminó) | E03 | Alta | 2 | HU-ORD-01, HU-ORD-02 |
+| 3 | HU-ORD-04 | Ver el celular del cliente cuando la moto queda lista (nueva) | E02 | Alta | 1 | HU-ORD-02 |
+| 4 | HU-ORD-03 | Asignar mecánico a la orden | E02 | Media | 2 | HU-ORD-01 |
+| 5 | HU-ACC-01 | Elegir rol al entrar | E06 | Media | 3 | — |
+| 6 | HU-ACC-02 | Cada mecánico cambia solo sus motos | E06 | Media | 2 | HU-ACC-01, HU-ORD-02, HU-ORD-03 |
+| 7 | HU-COB-01 | Registrar repuestos y mano de obra con total | E04 | Media | 3 | HU-ORD-01 |
+| 8 | HU-REP-01 | Reporte del día | E05 | Media | 3 | HU-ORD-02, HU-COB-01 |
+| 9 | HU-CON-02 | Historial por placa | E03 | Media | 2 | HU-ORD-01, HU-COB-01 |
+| 10 | HU-ACC-03 | La plata y los reportes solo los ve Don Hernán | E06 | Media | 2 | HU-ACC-01, HU-COB-01, HU-REP-01 |
+| 11 | HU-REP-02 | Motos demoradas más de tres días | E05 | Baja | 2 | HU-ORD-01, HU-ORD-02 |
+
+**Resumen:** 11 historias pendientes · 27 puntos. Con la historia nueva, el producto completo tiene 14 historias y 35 puntos, de los que se aceptaron 8 en el Sprint 1.
+
+### Sprint 2 (planificado, no se desarrolla)
+
+- **Capacidad:** 8 puntos, la velocidad del Sprint 1. No se compromete más de lo que el equipo terminó en el Sprint 1.
+- **Objetivo del Sprint:** terminar de dejar el cuaderno y avisar a tiempo: Laura responde por la placa en qué va cada moto, el registro de clientes avisa con claridad qué dato falta y, cuando una moto queda lista, Don Hernán ve a quién llamar.
+
+**Historias planificadas** (en orden de prioridad):
+
+| Historia | Prioridad | Puntos |
+|---|---|---|
+| HU-REG-01 · Registrar cliente | Alta | 5 |
+| HU-CON-01 · Consultar estado por placa | Alta | 2 |
+| HU-ORD-04 · Ver el celular del cliente cuando la moto queda lista | Alta | 1 |
+| **Total** | | **8** |
+
+Las historias de prioridad media y baja (desde HU-ORD-03) quedan en el Product Backlog para los sprints siguientes. Las fechas y las tareas del Sprint 2 se definen en su Sprint Planning.
