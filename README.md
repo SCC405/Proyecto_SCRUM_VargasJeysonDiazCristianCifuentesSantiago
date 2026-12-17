@@ -410,14 +410,41 @@ Una historia está terminada cuando:
 ![Inicio reunión 1](evidence_Scrum/reunion_1/Inicio.jpeg)
 ![Desarrollo reunión 1](evidence_Scrum/reunion_1/Desarrollo.jpeg)
 ![Final reunión 1](evidence_Scrum/reunion_1/Final.jpeg)
+
+#### Reunión 2 — Seguimiento de las tareas asignadas
+**Fecha:** 15 de diciembre de 2026
+- **Participantes:** Santiago Cifuentes (Product Owner), Cristian Daniel Díaz (Scrum Master), Jeyson Vargas (Equipo de desarrollo)
+- **Resumen de lo tratado:**
+  - Seguimiento al avance de las tareas asignadas en el Sprint Backlog del proyecto **MotoRápido**.
+  - Socialización de los avances individuales y resolución de dudas relacionadas con el desarrollo de las funcionalidades.
+  - Definición de criterios técnicos comunes para garantizar la coherencia entre las funciones, las estructuras de datos y los diferentes módulos del código.
+  - Establecimiento de acuerdos sobre la implementación e integración de las funcionalidades asignadas a cada integrante, con el propósito de evitar incompatibilidades y facilitar el trabajo colaborativo.
+- **Evidencia:**
+![Inicio reunión 2](evidence_Scrum/reunion_2/Inicio_2.jpeg)
+![Desarrollo reunión 2](evidence_Scrum/reunion_2/Desarrollo_2.jpeg)
+![Final reunión 2](evidence_Scrum/reunion_2/Final_2.jpeg)
+
+#### Reunión 3 — Finalización y revisión del proyecto
+- **Fecha:** 16 de diciembre de 2026
+- **Participantes:** Santiago Cifuentes (Product Owner), Cristian Daniel Díaz (Scrum Master), Jeyson Vargas (Equipo de desarrollo)
+- **Resumen de lo tratado:**
+  - Socialización de los resultados y avances finales de las tareas asignadas en el Sprint Backlog del proyecto **MotoRápido**.
+  - Identificación y socialización de los inconvenientes técnicos y las dificultades presentadas durante el desarrollo del proyecto, así como de las soluciones implementadas por los integrantes del equipo.
+  - Revisión de la integración de las funcionalidades desarrolladas, con el propósito de garantizar la coherencia y el correcto funcionamiento de los diferentes módulos del código.
+  - Coordinación y finalización de los últimos detalles del proyecto, verificando el cumplimiento de los requerimientos establecidos.
+- **Evidencia:**
+![Inicio reunión 3](evidence_Scrum/reunion_3/Inicio_3.jpeg)
+![Desarrollo reunión 3](evidence_Scrum/reunion_3/Desarrollo_3.jpeg)
+![Final reunión 3](evidence_Scrum/reunion_3/Final_3.jpeg)
+
 ### Evidencias del tablero Kanban (Sprint 1)
 
 - **Inicio del Sprint 1:**
   ![Kanban inicio Sprint 1](evidence_Scrum/Kanban/VIEW%201.jpeg)
 - **Mitad del Sprint 1:**
-  ![Kanban mitad Sprint 1](Pendiente)
+  ![Kanban mitad Sprint 1](evidence_Scrum/Kanban/VIEW_2.png)
 - **Final del Sprint 1:**
-  ![Kanban final Sprint 1](Pendiente)
+  ![Kanban final Sprint 1](evidence_Scrum/Kanban/VIEW_3.jpeg)
 
 ### Registro de pruebas de aceptación (Sprint 1)
 
