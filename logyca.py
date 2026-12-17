@@ -25,6 +25,9 @@ def registrar_cliente(datos, nombre, cedula, celular):
     if buscar_cliente_por_cedula(datos, cedula) is not None:
         return False, "Error: ya existe un cliente registrado con esta cedula."
 
+    if not cedula.isdigit():
+        return False, "Error: la cedula solo debe tener numeros."
+
     if not celular.isdigit():
         return False, "Error: el celular solo debe tener numeros."
 
