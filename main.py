@@ -69,7 +69,7 @@ def opcion_cambiar_estado_orden(datos):
 def opcion_consultar_por_placa(datos):
     print("\n--- Consultar estado por placa ---")
     placa = input("Placa de la moto (ej. ABC12D): ")
-    mensaje = consultar_estado_por_placa(datos, placa)
+    _, mensaje = consultar_estado_por_placa(datos, placa)
     print(mensaje)
 
 def main():
