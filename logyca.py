@@ -124,3 +124,77 @@ def abrir_orden(datos, placa, descripcion):
     datos["ordenes"].append(nueva_orden)
     guardar(datos)
     return True, f"Orden #{numero_orden} creada para la moto {placa} (Estado: Recibida, Fecha: {fecha_ingreso})."
+
+ESTADOS_ORDEN = [
+    "Recibida",
+    "Diagnóstico",
+    "Reparación",
+    "Lista",
+    "Entregada",
+]
+
+
+def obtener_info_avance_orden(datos, placa):
+    """Devuelve la orden abierta y su próximo estado, o un mensaje de error."""
+    placa = placa.strip().upper()
+    if not placa:
+        return None, None, "Error: debes ingresar la placa de la moto."
+
+    orden = buscar_orden_abierta_por_placa(datos, placa)
+    if orden is None:
+        return None, None, f"Error: la moto {placa} no tiene una orden abierta."
+
+    estado_actual = orden.get("estado", "")
+    if estado_actual not in ESTADOS_ORDEN:
+        return None, None, f"Error: el estado '{estado_actual}' no es válido."
+
+    indice_actual = ESTADOS_ORDEN.index(estado_actual)
+    if indice_actual >= len(ESTADOS_ORDEN) - 1:
+        return orden, None, f"La orden de la moto {placa} ya está en Entregada y no admite más cambios."
+
+    siguiente_estado = ESTADOS_ORDEN[indice_actual + 1]
+    return orden, siguiente_estado, None
+
+def obtener_celular_cliente_por_placa(datos, placa):
+    """Busca el celular del cliente dueño de la moto asociada a la placa."""
+    moto = buscar_moto_por_placa(datos, placa)
+    if moto is None:
+        return "No registrado"
+
+    cedula = moto.get("cedula_cliente", "")
+    cliente = buscar_cliente_por_cedula(datos, cedula)
+    if cliente is None:
+        return "No registrado"
+
+    celular = str(cliente.get("celular", "")).strip()
+    return celular if celular else "No registrado"
+
+
+def avanzar_estado_orden(datos, placa):
+    """Avanza la orden abierta de la placa al siguiente estado y guarda en JSON."""
+    orden, siguiente_estado, error = obtener_info_avance_orden(datos, placa)
+    if error is not None:
+        return False, error
+
+    orden["estado"] = siguiente_estado
+
+    if siguiente_estado == "Lista":
+        celular_cliente = obtener_celular_cliente_por_placa(datos, orden["placa"])
+        guardar(datos)
+        return (
+            True,
+            f"La moto {orden['placa']} pasó a Lista "
+            f"(Celular cliente para avisar entrega: {celular_cliente}).",
+        )
+
+    if siguiente_estado == "Entregada":
+        orden["fecha_entrega"] = datetime.now().strftime("%Y-%m-%d %H:%M")
+        guardar(datos)
+        return (
+            True,
+            f"La moto {orden['placa']} pasó a Entregada "
+            f"(Fecha de entrega: {orden['fecha_entrega']}).",
+        )
+
+    guardar(datos)
+    return True, f"La moto {orden['placa']} pasó a {siguiente_estado}."

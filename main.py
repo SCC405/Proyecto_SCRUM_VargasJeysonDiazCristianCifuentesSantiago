@@ -1,12 +1,20 @@
 from datos import cargar_datos
 from logyca import abrir_orden, registrar_cliente, registrar_moto
 from logyca import registrar_moto
+from logyca import (
+    abrir_orden,
+    avanzar_estado_orden,
+    obtener_info_avance_orden,
+    registrar_cliente,
+    registrar_moto,
+)
 
 def mostrar_menu ():
     print("\n--- MOTO RAPIDO - MENU PRINCIPAL ---")
     print("1. Registrar cliente")
     print("2. Registrar moto")
     print("3. Abrir orden de servicio")
+    print("4. Cambiar estado de orden")
     print("0. Salir")
 
 def registro_cliente (datos):
@@ -37,6 +45,24 @@ def opcion_abrir_orden(datos):
     exito, mensaje = abrir_orden(datos, placa, descripcion)
     print(mensaje)
 
+def opcion_cambiar_estado_orden(datos):
+    print("\n--- Cambiar estado de orden ---")
+    placa = input("Placa de la moto (ej. ABC12D): ")
+
+    orden, siguiente_estado, error = obtener_info_avance_orden(datos, placa)
+    if error is not None:
+        print(error)
+        return
+
+    print(f"Orden #{orden['numero']} | Estado actual: {orden['estado']} | Siguiente estado: {siguiente_estado}")
+    confirmar = input("¿Confirmar avance al siguiente estado? (s/n): ").strip().lower()
+
+    if confirmar == "s":
+        _, mensaje = avanzar_estado_orden(datos, placa)
+        print(mensaje)
+    else:
+        print("Cambio de estado cancelado.")
+
 def main():
     datos = cargar_datos()
 
@@ -52,6 +78,9 @@ def main():
 
         elif opcion == "3":
             opcion_abrir_orden(datos)
+
+        elif opcion == "4":
+            opcion_cambiar_estado_orden(datos)
 
         elif opcion == "0":
             print("\nEscogiste la opcion de salir")

@@ -26,8 +26,24 @@
             "placa": "ABC10C",
             "descripcion": "No enciende",
             "fecha_ingreso": "2026-12-16 19:20",
-            "estado": "Recibida",
-            "fecha_entrega": null
+            "estado": "Entregada",
+            "fecha_entrega": "2026-12-16 22:24"
+        },
+        {
+            "numero": 2,
+            "placa": "ABC10C",
+            "descripcion": "Freno deficiente",
+            "fecha_ingreso": "2026-12-16 22:30",
+            "estado": "Entregada",
+            "fecha_entrega": "2026-12-16 22:31"
+        },
+        {
+            "numero": 3,
+            "placa": "ABC10C",
+            "descripcion": "Fallo en luces",
+            "fecha_ingreso": "2026-12-16 22:33",
+            "estado": "Entregada",
+            "fecha_entrega": "2026-12-16 22:38"
         }
     ]
 }
